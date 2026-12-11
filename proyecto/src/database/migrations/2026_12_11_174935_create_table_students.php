@@ -6,26 +6,22 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
+
     public function up(): void
     {
-        Schema::create('table_students', function (Blueprint $table) {
+        Schema::create('students', function (Blueprint $table) {
             $table->id();
-            $table->string('firstname',100);
-            $table->lastname('lastname',100);
+            $table->string('firstname', 100);
+            $table->string('lastname', 100);
             $table->date('birth_date');
             $table->date('enrollment_date');
-            $table->timestamps('updated_at');
+            $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
+    
     public function down(): void
     {
-        Schema::dropIfExists('table_students');
+        Schema::dropIfExists('students');
     }
 };
