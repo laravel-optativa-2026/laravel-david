@@ -1,11 +1,14 @@
-
 <?php
 
 use App\Models\Note;
 use App\Models\Employee;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UserController;
 
-Route::view('/', 'landing.index')->name('home');
+Route::get('/', [UserController::class, 'index'])->name('user.index');
+
+Route::get('/create', [UserController::class, 'create'])->name('user.create');
+
 Route::view('/about', 'landing.about')->name('about');
 Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
